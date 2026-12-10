@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GarageCompass | Car Service Centers Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- top bar -->
+    <nav class="topbar">
+        <h2>Garage<span>Compass</span></h2>
+        <div class="menu">
+            <a href="#centers">Centers</a>
+            <a href="login.html">Log In</a>
+            <a href="signup.html">Register</a>
+            <a href="home.html">Account</a>
+        </div>
+    </nav>
+
+    <!-- main banner -->
+    <header class="banner">
+        <h1>Your Car Deserves to be in the Best Hands</h1>
+        <p>Find service centers near you and see what others think of them.</p>
+        <a href="#centers" class="banner-btn">Find a Center</a>
+    </header>
+
+    <!-- service centers list -->
+    <section id="centers" class="centers-section">
+        <h2>Service Centers</h2>
+        <p class="subtitle">All centers are approved by our team.</p>
+        <button onclick="loadCenters()">Show Service Centers</button>
+        <div id="centersList" class="centers-grid">
+            <p class="message">Check out our centers!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GarageCompass. All rights reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+</body>
+</html>

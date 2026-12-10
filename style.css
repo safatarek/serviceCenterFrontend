@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f3f5;
+    color: #222;
+}
+
+/* top bar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #111111;
+    color: white;
+}
+
+.topbar h2 span {
+    color: #d62839;
+}
+
+.topbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.topbar a:hover {
+    color: #d62839;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+/* Banner */
+.banner {
+    background: linear-gradient(135deg, #0f1f3d, #111111);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.banner h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.banner-btn {
+    display: inline-block;
+    background-color: #d62839;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.banner-btn:hover {
+    background-color: #b51f2e;
+}
+
+/* Service Centers Section */
+.centers-section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.centers-section h2 {
+    color: #0f1f3d;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* button */
+button {
+    background-color: #d62839;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #b51f2e;
+}
+
+/* centers grid */
+.centers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.message {
+    color: #888;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* a service center card */
+.center-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-top: 4px solid #d62839;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+}
+
+.center-card:hover {
+    transform: translateY(-5px);
+}
+
+.center-card h3 {
+    color: #0f1f3d;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.center-card p {
+    color: #555;
+    margin: 10px 0;
+}
+
+.center-card .rating {
+    color: #d62839;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.center-card .reviews {
+    color: #888;
+    font-size: 14px;
+}
+
+/* errors */
+.error {
+    color: #d62839;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* footer */
+footer {
+    background-color: #111111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* responsive design to adapt to smaller screens */
+@media (max-width: 600px) {
+
+    .banner h1 {
+        font-size: 28px;
+    }
+
+    .topbar {
+        padding: 20px 5%;
+    }
+
+    .centers-section {
+        padding: 40px 5%;
+    }
+}
