@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GarageCompass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+    <div class="page-center">
+        <form id="loginForm" class="card-box" novalidate>
+            <h2>Welcome!</h2>
+            <p class="subtitle">Login to your GarageCompass account</p>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+                <span class="field-error" id="emailError"></span>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+                <span class="field-error" id="passwordError"></span>
+            </div>
+
+            <button type="submit" class="full-btn">Login</button>
+
+            <p class="small-link">Don't have an account? <a href="signup.html">Signup</a></p>
+            <p class="small-link"><a href="index.html">&larr; Back to home page</a></p>
+        </form>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
