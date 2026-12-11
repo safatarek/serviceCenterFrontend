@@ -312,3 +312,18 @@ footer {
     background-color: #0f1f3d;
     color: white;
 }
+/* Forms inside service center page */
+.page-form {
+    margin: 0 auto 30px;
+    text-align: left;
+}
+
+.page-form h3 {
+    color: #0f1f3d;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.center-card button {
+    margin: 10px 6px 0 0;
+}

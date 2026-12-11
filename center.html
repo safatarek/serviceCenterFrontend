@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Center | GarageCompass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="topbar">
+        <h2>Garage<span>Compass</span></h2>
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="home.html">Account</a>
+        </div>
+    </nav>
+
+    <section class="centers-section">
+        <h2>My Services</h2>
+        <p class="subtitle">Add center services.</p>
+        <p id="centerMessage" class="message"></p>
+
+        <form id="serviceForm" class="card-box page-form" novalidate>
+            <h3>Add a Service</h3>
+
+            <div class="field">
+                <label for="serviceName">Service Name</label>
+                <input type="text" id="serviceName" required>
+            </div>
+
+            <div class="field">
+                <label for="description">Description</label>
+                <input type="text" id="description" required>
+            </div>
+
+            <div class="field">
+                <label for="price">Price</label>
+                <input type="number" id="price" required>
+            </div>
+
+            <button type="submit" class="full-btn">Add Service</button>
+        </form>
+
+        <div id="servicesList" class="centers-grid"></div>
+    </section>
+
+    <section class="centers-section">
+        <h2>Appointment Slot</h2>
+        <p class="subtitle">Use your Service ID on your service cards.</p>
+
+        <form id="slotForm" class="card-box page-form" novalidate>
+            <div class="field">
+                <label for="serviceId">Service ID</label>
+                <input type="number" id="serviceId" required>
+            </div>
+
+            <div class="field">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="field">
+                <label for="startTime">Start Time</label>
+                <input type="time" id="startTime" required>
+            </div>
+
+            <div class="field">
+                <label for="endTime">End Time</label>
+                <input type="time" id="endTime" required>
+            </div>
+
+            <button type="submit" class="full-btn">Add Slot</button>
+        </form>
+    </section>
+
+    <section class="centers-section">
+        <h2>Bookings</h2>
+        <p class="subtitle">Manage bookings.</p>
+
+        <div id="bookingsList" class="centers-grid"></div>
+    </section>
+
+    <script src="config.js"></script>
+    <script src="center.js"></script>
+</body>
+</html>

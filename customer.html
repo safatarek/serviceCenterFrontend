@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Service | GarageCompass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="topbar">
+        <h2>Garage<span>Compass</span></h2>
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="home.html">Account</a>
+        </div>
+    </nav>
+
+    <section class="centers-section">
+        <h2>Book a Service</h2>
+        <p class="subtitle">Fill in your car details and book your slot.</p>
+
+        <form id="carForm" class="card-box page-form" novalidate>
+            <h3>Your Car Details</h3>
+
+            <div class="field">
+                <label for="vehicleBrand">Brand</label>
+                <input type="text" id="vehicleBrand" required>
+            </div>
+
+            <div class="field">
+                <label for="vehicleModel">Model</label>
+                <input type="text" id="vehicleModel" required>
+            </div>
+
+            <div class="field">
+                <label for="contactName">Name</label>
+                <input type="text" id="contactName" required>
+            </div>
+
+            <div class="field">
+                <label for="contactPhone">Phone Number</label>
+                <input type="text" id="contactPhone" required>
+            </div>
+        </form>
+
+        <p id="customerMessage" class="message"></p>
+
+        <div id="slotsList" class="centers-grid"></div>
+    </section>
+
+    <section class="centers-section">
+        <h2>My Bookings</h2>
+        <p class="subtitle">Booking status.</p>
+
+        <div id="myBookingsList" class="centers-grid"></div>
+    </section>
+
+    <script src="config.js"></script>
+    <script src="customer.js"></script>
+</body>
+</html>

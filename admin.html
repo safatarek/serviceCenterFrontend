@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | GarageCompass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="topbar">
+        <h2>Garage<span>Compass</span></h2>
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="home.html">Account</a>
+        </div>
+    </nav>
+
+    <!-- the centers that are waiting for approval -->
+    <section class="centers-section">
+        <h2>Pending Service Centers</h2>
+        <p class="subtitle">Approve service centers so they can start adding services.</p>
+        <p id="adminMessage" class="message"></p>
+
+        <div id="pendingList" class="centers-grid"></div>
+    </section>
+
+    <section class="centers-section">
+        <h2>All Users</h2>
+        <p class="subtitle">Change a user's role.</p>
+
+        <div id="usersList" class="centers-grid"></div>
+    </section>
+
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
