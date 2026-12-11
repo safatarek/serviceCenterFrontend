@@ -19,6 +19,14 @@ async function showAccount() {
     greeting.textContent = "Hello, " + result.user.USERNAME;
     details.textContent = result.user.EMAIL + " | role: " + result.user.ROLE;
     logoutButton.style.display = "inline-block";
+
+    if (result.user.ROLE === "admin") { //buttons for each role
+      document.getElementById("adminButton").style.display = "inline-block";
+    } else if (result.user.ROLE === "serviceCenter") {
+      document.getElementById("centerButton").style.display = "inline-block";
+    } else if (result.user.ROLE === "user") {
+      document.getElementById("customerButton").style.display = "inline-block";
+    }
   } catch (error) {
     greeting.textContent = "Cannot reach the server";
   }
