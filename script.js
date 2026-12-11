@@ -33,6 +33,8 @@ async function loadCenters() {
         <p><strong>Phone:</strong> ${esc(center.PHONE)}</p>
         <p class="rating">&#9733; ${esc(center.RATING)} / 5</p>
         <p class="reviews">${esc(center.REVIEWCOUNT)} review(s)</p>
+        <button onclick="showReviews(${center.ID})">Show Reviews</button>
+        <div id="reviewsBox${center.ID}"></div>
       `;
       list.appendChild(card);
     });
@@ -47,3 +49,22 @@ async function loadCenters() {
     }
   }
 }
+
+async function showReviews(centerId) { //shows the reviews of one center
+  const box = document.getElementById("reviewsBox" + centerId);
+  const response = await fetch(`${API}/reviews?centerId=${centerId}`, { credentials: "include" });
+  const result = await response.json();
+
+  if (result.data.length === 0) {
+    box.innerHTML = "<p>No reviews yet.</p>";
+    return;
+  }
+
+  box.innerHTML = "";
+  result.data.forEach(review => {
+    const p = document.createElement("p");
+    p.innerHTML = `<strong>${esc(review.USERNAME)}</strong> (${esc(review.RATING)}/5): ${esc(review.REVIEWTEXT)}`;
+    box.appendChild(p);
+  });
+}
+loadCenters();

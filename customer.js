@@ -107,5 +107,36 @@ async function getMyBookings() {
   }
 }
 
+async function getCenterOptions() { //center dropdown in the review form
+  const select = document.getElementById("reviewCenter");
+  const response = await fetch(`${API}/service-centers`, { credentials: "include" });
+  const result = await response.json();
+
+  result.data.forEach(center => {
+    const option = document.createElement("option");
+    option.value = center.ID;
+    option.textContent = center.NAME;
+    select.appendChild(option);
+  });
+}
+
+document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const response = await fetch(`${API}/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({
+      centerId: document.getElementById("reviewCenter").value,
+      rating: Number(document.getElementById("rating").value),
+      reviewText: document.getElementById("reviewText").value
+    })
+  });
+  const reply = await response.json();
+  document.getElementById("reviewError").innerText = reply.message;
+});
+
 getSlots();
 getMyBookings();
+getCenterOptions();

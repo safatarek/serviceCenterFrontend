@@ -57,6 +57,34 @@
         <div id="myBookingsList" class="centers-grid"></div>
     </section>
 
+    <section class="centers-section">
+        <h2>Leave a Review</h2>
+        <p class="subtitle">Leave a review after booking is complete.</p>
+
+        <form id="reviewForm" class="card-box page-form" novalidate>
+            <div class="field">
+                <label for="reviewCenter">Service Center</label>
+                <select id="reviewCenter"></select>
+            </div>
+
+            <div class="field">
+                <label for="rating">Rating</label>
+            <div class="field">
+                <label for="rating">Rating (1-5. 1 being lowest, 5 being highest)</label>
+                <input type="number" id="rating" min="1" max="5" required>
+            </div>
+            </div>
+
+            <div class="field">
+                <label for="reviewText">Leave aReview</label>
+                <input type="text" id="reviewText" required>
+                <span class="field-error" id="reviewError"></span>
+            </div>
+
+            <button type="submit" class="full-btn">Submit</button>
+        </form>
+    </section>
+
     <script src="config.js"></script>
     <script src="customer.js"></script>
 </body>
