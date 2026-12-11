@@ -21,6 +21,7 @@ async function getSlots() { //free slots
       card.innerHTML = `
         <h3>${esc(slot.SERVICENAME)}</h3>
         <p><strong>Center:</strong> ${esc(slot.CENTERNAME)}</p>
+        <p class="rating">${esc(slot.PRICE)} EGP</p>
         <p><strong>Date:</strong> ${esc(new Date(slot.SLOTDATE).toLocaleDateString())}</p>
         <p><strong>Time:</strong> ${esc(slot.STARTTIME)} - ${esc(slot.ENDTIME)}</p>
         <button onclick="bookSlot(${slot.ID})">Book</button>
