@@ -187,3 +187,128 @@ footer {
         padding: 40px 5%;
     }
 }
+
+
+
+/* login, signup, account pages */
+.auth-page {
+    background: linear-gradient(135deg, #0f1f3d, #111111);
+}
+
+.page-center {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 10px;
+    border-top: 5px solid #d62839;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card-box h2 {
+    color: #0f1f3d;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.card-box .subtitle {
+    text-align: center;
+    font-size: 14px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #0f1f3d;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    background-color: white;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: #d62839;
+}
+
+.field-error {
+    display: block;
+    color: #d62839;
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+/* a box around the service center details on the sign up page */
+.center-fields {
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    padding: 12px 15px 2px;
+    margin-bottom: 16px;
+}
+
+.fields-title {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.full-btn {
+    width: 100%;
+}
+
+.small-link {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.small-link a {
+    color: #d62839;
+    font-weight: bold;
+}
+
+/* Account page */
+.account-box {
+    text-align: center;
+}
+
+.account-box button,
+.account-box a {
+    margin: 8px 4px 0;
+}
+
+.outline-btn {
+    display: inline-block;
+    padding: 11px 23px;
+    border: 2px solid #0f1f3d;
+    border-radius: 5px;
+    color: #0f1f3d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.outline-btn:hover {
+    background-color: #0f1f3d;
+    color: white;
+}

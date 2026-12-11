@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | GarageCompass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+    <div class="page-center">
+        <form id="signupForm" class="card-box" novalidate>
+            <h2>Create an Account</h2>
+            <p class="subtitle">Join GarageCompass as a customer or a service center.</p>
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username">
+                <span class="field-error" id="usernameError"></span>
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email">
+                <span class="field-error" id="emailError"></span>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password">
+                <span class="field-error" id="passwordError"></span>
+            </div>
+
+            <div class="field">
+                <label for="role">I am a</label>
+                <select id="role">
+                    <option value="user">Customer</option>
+                    <option value="serviceCenter">Service Center</option>
+                </select>
+            </div>
+
+            <!-- these are needed if "Service Center" is chosen -->
+            <div class="center-fields">
+                <p class="fields-title">The service center details</p>
+
+                <div class="field">
+                    <label for="centerName">Center Name</label>
+                    <input type="text" id="centerName">
+                </div>
+
+                <div class="field">
+                    <label for="address">Address</label>
+                    <input type="text" id="address">
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone">
+                    <span class="field-error" id="centerError"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="full-btn">Signup</button>
+
+            <p class="small-link">Already have an account? <a href="login.html">Log in</a></p>
+            <p class="small-link"><a href="index.html">&larr; Back to home page</a></p>
+        </form>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="signup.js"></script>
+</body>
+</html>
