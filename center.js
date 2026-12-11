@@ -7,12 +7,16 @@ async function getMyServices() {
     const centerResponse = await fetch(`${API}/service-centers/mine`, { credentials: "include" }); //which center is logged inaslan
 
     if (!centerResponse.ok) {
-      list.innerHTML = '<p class="message">Approved service centers only. Login <a href="login.html">here.</a>.</p>';
+      list.innerHTML = '<p class="message">Approved service centers only. Login <a href="login.html">here</a>.</p>';
       return;
     }
 
     const centerResult = await centerResponse.json();
     const center = centerResult.data;
+
+    document.getElementById("detailName").value = center.NAME; //details form
+    document.getElementById("detailAddress").value = center.ADDRESS;
+    document.getElementById("detailPhone").value = center.PHONE;
 
     const response = await fetch(`${API}/services?centerId=${center.ID}`, { credentials: "include" });//specific center
     const result = await response.json();
@@ -33,6 +37,7 @@ async function getMyServices() {
         <p><strong>Service ID:</strong> ${esc(service.ID)}</p>
         <p>${esc(service.DESCRIPTION)}</p>
         <p class="rating">${esc(service.PRICE)} EGP</p>
+        <button onclick="deleteService(${service.ID})">Delete</button>
       `;
       list.appendChild(card);
     });
@@ -106,7 +111,7 @@ document.getElementById("serviceForm").addEventListener("submit", async (e) => {
       credentials: "include",
       body: JSON.stringify({ name, description, price })
     });
-    const reply = await response.json().catch(() => ({}));
+    const reply = await response.json();
 
     if (response.ok) {
       message.innerText = "Service added.";
@@ -135,11 +140,12 @@ document.getElementById("slotForm").addEventListener("submit", async (e) => { //
       credentials: "include",
       body: JSON.stringify({ serviceId, date, startTime, endTime })
     });
-    const reply = await response.json().catch(() => ({}));
+    const reply = await response.json();
 
     if (response.ok) {
       message.innerText = "Slot added. Customers can now book it.";
       e.target.reset(); // empty it
+      getMySlots();
     } else {
       message.innerText = reply.message || "Could not add the slot";
     }
@@ -157,7 +163,7 @@ async function updateStatus(bookingId, status) {
       credentials: "include",
       body: JSON.stringify({ status })
     });
-    const reply = await response.json().catch(() => ({}));
+    const reply = await response.json();
 
     if (response.ok) {
       message.innerText = "Booking marked as " + status + ".";
@@ -170,5 +176,82 @@ async function updateStatus(bookingId, status) {
   }
 }
 
+document.getElementById("detailsForm").addEventListener("submit", async (e) => {//center details
+  e.preventDefault();
+
+  const response = await fetch(`${API}/service-centers/mine`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({
+      name: document.getElementById("detailName").value,
+      address: document.getElementById("detailAddress").value,
+      phone: document.getElementById("detailPhone").value
+    })
+  });
+  const reply = await response.json();
+  message.innerText = reply.message;
+});
+
+document.getElementById("editServiceForm").addEventListener("submit", async (e) => { //edit service
+  e.preventDefault();
+
+  const serviceId = document.getElementById("editServiceId").value;
+  const response = await fetch(`${API}/services/${serviceId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({
+      name: document.getElementById("editName").value,
+      description: document.getElementById("editDescription").value,
+      price: document.getElementById("editPrice").value
+    })
+  });
+  const reply = await response.json();
+  message.innerText = reply.message;
+  getMyServices();
+});
+
+async function deleteService(serviceId) { //delete service
+  const response = await fetch(`${API}/services/${serviceId}`, { method: "DELETE", credentials: "include" });
+  const reply = await response.json();
+  message.innerText = reply.message;
+  getMyServices();
+}
+
+async function getMySlots() {
+  const list = document.getElementById("mySlotsList");
+  const response = await fetch(`${API}/slots/mine`, { credentials: "include" });
+  const result = await response.json();
+
+  list.innerHTML = "";
+  result.data.forEach(slot => {
+    let status = "Booked";
+    if (slot.AVAILABLE) {
+      status = "Free";
+    }
+
+    const card = document.createElement("div");
+    card.className = "center-card";
+    card.innerHTML = `
+      <h3>${esc(slot.SERVICENAME)}</h3>
+      <p><strong>Date:</strong> ${esc(new Date(slot.SLOTDATE).toLocaleDateString())}</p>
+      <p><strong>Time:</strong> ${esc(slot.STARTTIME)} - ${esc(slot.ENDTIME)}</p>
+      <p class="rating">${status}</p>
+      <button onclick="deleteSlot(${slot.ID})">Delete</button>
+    `;
+    list.appendChild(card);
+  });
+}
+
+async function deleteSlot(slotId) { //delete slot, backend doesnt allow if it has a booking
+  const response = await fetch(`${API}/slots/${slotId}`, { method: "DELETE", credentials: "include" });
+  const reply = await response.json();
+  message.innerText = reply.message;
+  getMySlots();
+}
+
+
 getMyServices();
 getBookings();
+getMySlots();

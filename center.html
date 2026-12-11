@@ -18,6 +18,30 @@
     </nav>
 
     <section class="centers-section">
+        <h2>Center Details</h2> //to show center details and allow edits
+        <p class="subtitle">Update center's details if needed.</p>
+
+        <form id="detailsForm" class="card-box page-form" novalidate>
+            <div class="field">
+                <label for="detailName">Center Name</label>
+                <input type="text" id="detailName" required>
+            </div>
+
+            <div class="field">
+                <label for="detailAddress">Center Address</label>
+                <input type="text" id="detailAddress" required>
+            </div>
+
+            <div class="field">
+                <label for="detailPhone">Phone Number</label>
+                <input type="text" id="detailPhone" required>
+            </div>
+
+            <button type="submit" class="full-btn">Save Changes</button>
+        </form>
+    </section>
+
+    <section class="centers-section">
         <h2>My Services</h2>
         <p class="subtitle">Add center services.</p>
         <p id="centerMessage" class="message"></p>
@@ -44,6 +68,32 @@
         </form>
 
         <div id="servicesList" class="centers-grid"></div>
+
+        <form id="editServiceForm" class="card-box page-form" novalidate>
+            <h3>Edit Available Services</h3>
+
+            <div class="field">
+                <label for="editServiceId">Service ID</label>
+                <input type="number" id="editServiceId" required>
+            </div>
+
+            <div class="field">
+                <label for="editName">New Name</label>
+                <input type="text" id="editName" required>
+            </div>
+
+            <div class="field">
+                <label for="editDescription">New Description</label>
+                <input type="text" id="editDescription" required>
+            </div>
+
+            <div class="field">
+                <label for="editPrice">New Price</label>
+                <input type="number" id="editPrice" required>
+            </div>
+
+            <button type="submit" class="full-btn">Save Changes</button>
+        </form>
     </section>
 
     <section class="centers-section">
@@ -73,6 +123,9 @@
 
             <button type="submit" class="full-btn">Add Slot</button>
         </form>
+
+        <h2>Slots</h2>
+        <div id="mySlotsList" class="centers-grid"></div>
     </section>
 
     <section class="centers-section">
