@@ -5,7 +5,7 @@ let API = "";
 if (host === "127.0.0.1" || host === "localhost") {
   API = `http://${host}:5000`; // locally
 } else {
-  API = "backendURL"; // on Railway
+  API = "https://servicecenterbackend-production-de480f44.up.railway.app"; // on Railway
 }
 
 // makes text safe before putting it inside innerHTML (stops XSS)
