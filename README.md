@@ -5,7 +5,7 @@ GarageCompass is a service center marketplace that lets customers look through a
 
 This is the frontend's repository. The languages used are HTML, CSS and JavaScript that can talk to the GarageCompass backend REST API.
 
-Hposted link: https://servicecenterfrontend-production.up.railway.app
+Hosted link: https://servicecenterfrontend-production.up.railway.app
 
 ## Pages
 
